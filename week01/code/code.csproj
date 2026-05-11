@@ -1,18 +1,69 @@
 
-<Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>disable</Nullable>
 
-    <IsPackable>false</IsPackable>
-    <IsTestProject>true</IsTestProject>
-  </PropertyGroup>
+public static class Program
+{
+    private static void Main()
+    {
+        // Part 1: Arrays
+        double[] multiples = MultiplesOf(3, 5);
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
-    <PackageReference Include="MSTest.TestAdapter" Version="3.0.4" />
-    <PackageReference Include="MSTest.TestFramework" Version="3.0.4" />
-  </ItemGroup>
+        // Part 2: Solving a Complicated Problem Using a List
+        List<double> data = new List<double>{1, 2, 3, 4, 5, 6, 7, 8, 9};
+        RotateListRightAsync(data, 5).Wait();
 
-</Project>
+        // Print the results
+        PrintResults(multiples, data);
+    }
+
+    private static void PrintResults(double[] multiples, List<double> data)
+    {
+        Console.WriteLine("Multiples of 3 up to 15:");
+        foreach (double multiple in multiples)
+        {
+            Console.WriteLine(multiple);
+        }
+
+        Console.WriteLine("Rotated list:");
+        foreach (double value in data)
+        {
+            Console.WriteLine(value);
+        }
+    }
+
+    private static async Task RotateListRightAsync(List<double> data, int amount)
+    {
+        await Task.Run(() =>
+        {
+            List<double> rotatedData = RotateListRight(data, amount);
+            // Do something with the rotated data
+        });
+    }
+
+    private static double[] MultiplesOf(int startNumber, int numberOfMultiples)
+    {
+        double[] multiplesArray = new double[numberOfMultiples];
+
+        for (int i = 0; i
+                        < numberOfMultiples; i++)
+        {
+            multiplesArray[i] = startNumber + (i * startNumber);
+        }
+
+        return multiplesArray;
+    }
+
+    private static List<double> RotateListRight(List<double> data, int amount)
+    {
+        List<double> rotatedData = new List<double>(data);
+
+        int startIndex = amount % data.Count;
+        int endIndex = startIndex + data.Count - amount;
+
+        List<double> slice = rotatedData.GetRange(startIndex, data.Count - startIndex);
+        List<double> rest = rotatedData.GetRange(0, startIndex);
+
+        rotatedData = rest.Concat(slice).ToList();
+
+        return rotatedData;
+    }
+}
